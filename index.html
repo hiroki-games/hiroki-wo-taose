@@ -116,6 +116,7 @@ html,body{touch-action:manipulation}
 .gbtns{display:flex;gap:18px;justify-content:center;margin-top:10px}.gbtns .gbtn{width:290px;margin:0;padding:14px 0;font-size:30px}.gbtns .gbtn span{font-size:22px}
 #gTabs{display:flex;gap:12px;margin:0 0 12px}#gTabs div{padding:12px 26px;border-radius:26px;border:2px solid #e6b84a;font-size:24px;font-weight:900;color:#e6b84a;background:rgba(0,0,0,.4)}#gTabs div.on{background:linear-gradient(#ffd34d,#d98a00);color:#2a1000}
 #gBanner.mei{background-image:url(assets/mei_banner.webp);background-position:50% 30%;border-color:#ff8af0;box-shadow:0 0 30px rgba(255,138,240,.5)}#gBanner.mei .gbt{color:#ffb8f0}
+.skw{position:relative;display:block}.skov{position:absolute;left:50%;transform:translateX(-50%);font-size:.62em;line-height:1;pointer-events:none}.skov.top{top:-14%}.skov.eye{top:30%}.skov.gold{top:-6%}.skimg.gold{border-color:#ffd34d;box-shadow:0 0 18px #ffd34d;filter:sepia(.6) saturate(2.2) brightness(1.05)}
 .skimg{width:78%;aspect-ratio:1;border-radius:50%;border:3px solid #fff;object-fit:cover;display:block;margin:0 auto}
 #gRes{position:absolute;inset:0;z-index:20;background:rgba(5,0,12,.94);display:none;flex-direction:column;align-items:center;justify-content:center}
 #gRes.on{display:flex}
@@ -242,7 +243,7 @@ html,body{touch-action:manipulation}
  <div id="lineWarn">LINEのアプリ内ブラウザだとセーブが消えることがあります。SafariかChromeで開いてね</div>
  <div id="tYado"><img src="assets/c_fairy.webp" alt=""></div><div id="tYbub"></div>
 <div id="tUpd">🔄 更新を確認</div>
- <div id="tver">Ver.1.7</div>
+ <div id="tver">Ver.1.8</div>
 </div>
 
 <div id="hud">
@@ -295,12 +296,12 @@ html,body{touch-action:manipulation}
   <button class="gbtn tkb" id="gT" style="display:none"></button>
  </div>
  <div class="gsec">
-  <div id="mBanner" class="mei"><div class="gbt">ヒロキのクローゼット<br><span style="font-size:26px">ヒロキになれるかも！</span></div><div class="gbs" id="mBS"></div></div>
+  <div id="mBanner" class="mei"><div class="gbt">ヒロキのクローゼット<br><span style="font-size:26px">特別な姿になれるかも！</span></div><div class="gbs" id="mBS"></div></div>
   <div class="gRates" id="mRates"></div>
   <div class="gbtns"><button class="gbtn" id="m1">1回<br><span>500 G</span></button><button class="gbtn red" id="m10">10連<br><span>4500 G</span></button></div>
   <button class="gbtn tkb" id="mT" style="display:none"></button>
   </div>
- <div style="margin:6px 0 40px;font-size:21px;color:#bbb;text-align:center;line-height:1.6">かぶったら +1 ずつ少しだけ強くなる（最大+10）<br>+10以降は 20G（ヒロキは50G）に変わります</div>
+ <div style="margin:6px 0 40px;font-size:21px;color:#bbb;text-align:center;line-height:1.6">かぶったら +1 ずつ少しだけ強くなる（最大+10）<br>+10以降は 20G（キャラは50G）に変わります</div>
  </div>
  <div id="gRes"><div id="gFlash"></div><div id="gCards"></div><div id="gTap">タップでとじる</div></div>
 </div>
@@ -1013,14 +1014,14 @@ const MEI_ITEMS=[
  {id:'o_crown',s:'o',r:5,ic:'👑',n:'ジムの王の王冠',life:3,bar:2,inv:.6,hb:.85,d:'毎日同じ時間にジムにいる人だけがかぶれる、と本人は言っている。'}
 ];
 const SKINS=[
- {id:'self',r:0,img:'mei_main',n:'あなた',d:'自撮りの顔で戦う。設定画面の「顔写真」から変えられる。'},
- {id:'hsmile',r:2,img:'hk_smile',n:'笑顔のヒロキ',coin:.1,d:'機嫌がいい日のヒロキ。レアなので大事にして。コイン+10%。'},
- {id:'hcalm',r:2,img:'hk_calm',n:'落ち着いたヒロキ',mag:1,d:'予定どおりに一日が進んでいる顔。アイテム吸い寄せUP。'},
- {id:'hwide',r:3,img:'hk_wide',n:'目を見開くヒロキ',inv:.4,d:'プロテインの値上げを知った瞬間。被弾後の無敵+0.4秒。'},
- {id:'hshock',r:3,img:'hk_shock',n:'驚くヒロキ',bomb:1,d:'ジムの休館日を忘れていた。ボム+1。'},
- {id:'hglare',r:4,img:'hk_glare',n:'にらむヒロキ',life:1,coin:.2,d:'靴がそろっていないのを見つけた。残機+1、コイン+20%。'},
- {id:'hfrown',r:4,img:'hk_frown',n:'不機嫌なヒロキ',life:1,hb:.85,d:'予定を変更された。残機+1、当たり判定-15%。'},
- {id:'hgrin',r:5,img:'hk_grin',n:'ドヤ顔のヒロキ',life:1,bomb:1,coin:.3,d:'自己ベストを更新した日。幻の姿。'},
+ {id:'self',r:0,img:'mei_main',n:'あなた',d:'自撮りの顔で戦う。設定のプロフィールから顔写真を変えられる。'},
+ {id:'hsmile',r:2,img:'mei_main',ov:'🧢',ovp:'top',n:'キャップのあなた',coin:.1,d:'ジムに行く日の格好。ヒロキいわく「寝ぐせ隠しでしょ」。コイン+10%。'},
+ {id:'hcalm',r:2,img:'mei_main',ov:'👓',ovp:'eye',n:'メガネのあなた',mag:1,d:'よく見える。アイテムもよく見える。アイテム吸い寄せUP。'},
+ {id:'hwide',r:3,img:'mei_main',ov:'🕶️',ovp:'eye',n:'サングラスのあなた',inv:.4,d:'弾がまぶしくない。ヒロキいわく「室内で外して」。被弾後の無敵+0.4秒。'},
+ {id:'hshock',r:3,img:'mei_main',ov:'🎧',ovp:'top',n:'ヘッドホンのあなた',bomb:1,d:'ヒロキの小言が聞こえない。ボム+1。'},
+ {id:'hglare',r:4,img:'mei_main',ov:'👑',ovp:'top',n:'王冠のあなた',life:1,coin:.2,d:'ヒロキより偉い。残機+1、コイン+20%。'},
+ {id:'hfrown',r:4,img:'mei_main',ov:'⛑️',ovp:'top',n:'ヘルメットのあなた',life:1,hb:.85,d:'安全第一。ヒロキも文句が言えない。残機+1、当たり判定-15%。'},
+ {id:'hgrin',r:5,img:'mei_main',ov:'✨',ovp:'gold',n:'黄金のあなた',life:1,bomb:1,coin:.3,d:'全身から光が出ている。ヒロキがまぶしそうにしている。幻の姿。'},
  {id:'fairy',r:0,img:'fy_face',code:1,n:'妖精ヒロキ',d:'裏コードでしか手に入らない、全キャラ最弱のネタキャラ。羽はあるが、筋肉が重すぎてほとんど飛べない。本人は「これはこれで有酸素運動」と言っている。'},
 ];
 const SKM={};SKINS.forEach(k=>SKM[k.id]=k);
@@ -1125,7 +1126,7 @@ function gekiFX(cb,vv){const c=$('#fxc'),g=c.getContext('2d');c.style.display='b
  sfx('warn');requestAnimationFrame(frame);c.onpointerdown=e=>{e.stopPropagation();if((performance.now()-t0)/1000>1.2)fin();};}
 function doGacha(n,mm){if(mm){const cost=n===10?4500:500;if(SV.coins<cost){toast('コインが足りません');sfx('hit');return;}dailyAdd('gacha',n);SV.coins-=cost;const res=[];for(let i=0;i<n;i++)res.push(pullMei(n===10&&i===9&&!res.some(x=>x.it.r>=2)));save();revealPull(res);return;}const cost=n===10?1800:200;if(SV.coins<cost){toast('コインが足りません');sfx('hit');return;}
  dailyAdd('gacha',n);SV.coins-=cost;const res=[];for(let i=0;i<n;i++)res.push(pullOne(n===10&&i===9&&!res.some(x=>x.it.r>=2)));save();revealPull(res);}
-function cardHTML(it,o){o=o||{};const lv=it.s==='k'?(o.lv??skLv(it.id)):(o.lv??lvOf(it.id));return `<div class="gc r${it.r}${o.cls||''}" style="${o.st||''}"><div class="rr" style="color:${RCOL[it.r]}">${RN[it.r]}</div>${o.isNew?'<div class="nw">NEW</div>':''}<div class="ic">${it.s==='k'?`<img src="${src(it.img)}" class="skimg">${it.s==='k'&&o.isNew!==undefined?'':''}`:icH(it)}</div><div class="nm">${it.n}</div>${it.s==='u'?`<div class="lv">×${SV.inv[it.id]||0}</div>`:(lv>0?`<div class="lv">+${lv}</div>`:'')}</div>`;}
+function cardHTML(it,o){o=o||{};const lv=it.s==='k'?(o.lv??skLv(it.id)):(o.lv??lvOf(it.id));return `<div class="gc r${it.r}${o.cls||''}" style="${o.st||''}"><div class="rr" style="color:${RCOL[it.r]}">${RN[it.r]}</div>${o.isNew?'<div class="nw">NEW</div>':''}<div class="ic">${it.s==='k'?`<span class="skw"><img src="${src(it.img)}" class="skimg${it.ovp==='gold'?' gold':''}">${it.ov?`<span class="skov ${it.ovp}">${it.ov}</span>`:''}</span>`:icH(it)}</div><div class="nm">${it.n}</div>${it.s==='u'?`<div class="lv">×${SV.inv[it.id]||0}</div>`:(lv>0?`<div class="lv">+${lv}</div>`:'')}</div>`;}
 function pullFX(x,cb){const it=x.it,r=it.r;if(it.id==='ruka')return rukaFX(cb);const isK=it.s==='k';
  const cols=r===5?['#ffffff','#ffd0f0','#ff8af0']:['#ffffff','#fff3b0','#ffb020'];
  const sub=(x.isNew?'NEW！ ':'かぶり +1　')+((isK||it.s==='o')?'クローゼットガチャ':'ヒロキの落とし物ガチャ');
@@ -1144,8 +1145,8 @@ $('#gRes').addEventListener('pointerdown',()=>{if(Date.now()-$('#gRes').dataset.
 function updGacha(){$('#gCoin').textContent=fmt(SV.coins);
  $('#gBS').innerHTML='武器・ボム・アクセサリー 全'+ITEMS.filter(i=>i.s!=='u').length+'種';
  $('#gRates').innerHTML='N 56% ／ R 31% ／ SR 10% ／ SSR 2.5% ／ UR 0.45% ／ <span style="color:#ff8af0">幻 0.05%</span>'+(earlyCap()?'':'<br>10連は SR以上 1つ確定');
- $('#mBS').innerHTML='服・小物 全'+MEI_ITEMS.length+'種 ＋ <b style="color:#ff8af0">ヒロキ '+(SKINS.filter(k=>!k.code).length-1)+'人</b>';
- $('#mRates').innerHTML='<b style="color:#ff8af0">ヒロキ 10%（幻 0.025%）</b> ／ 服・小物 N 45%・R 28%・SR 12%・SSR 4.175%・UR 0.8%・<span style="color:#ff8af0">幻 0.025%</span>'+(earlyCap()?'':'<br>10連は SR以上 1つ確定');
+ $('#mBS').innerHTML='服・小物 全'+MEI_ITEMS.length+'種 ＋ <b style="color:#ff8af0">キャラ '+(SKINS.filter(k=>!k.code).length-1)+'人</b>';
+ $('#mRates').innerHTML='<b style="color:#ff8af0">キャラ 10%（幻 0.025%）</b> ／ 服・小物 N 45%・R 28%・SR 12%・SSR 4.175%・UR 0.8%・<span style="color:#ff8af0">幻 0.025%</span>'+(earlyCap()?'':'<br>10連は SR以上 1つ確定');
  for(const [id,k,t] of [['gT','tkH','SSR'],['mT','tkM','SR']]){const n=SV[k]||0;$('#'+id).style.display=n>0?'block':'none';$('#'+id).innerHTML=`🎫 ${t}以上確定チケットで引く（残り${n}枚）<br><span>${t}以上が1体確定・それより上は通常と同じ確率</span>`;}
  for(const id of['g1','m1'])$('#'+id).classList.toggle('dim',SV.coins<100);for(const id of['g10','m10'])$('#'+id).classList.toggle('dim',SV.coins<900);}
 $('#g1').onclick=()=>doGacha(1);$('#g10').onclick=()=>doGacha(10);$('#m1').onclick=()=>doGacha(1,1);$('#m10').onclick=()=>doGacha(10,1);
@@ -1156,7 +1157,7 @@ function openEquip(){
  const ruka=SV.skin==='ruka'||SV.skin==='fairy';const fy=SV.skin==='fairy';
  const sl=$('#eSlots');sl.innerHTML='';
  for(const k of SLOTS){const d=document.createElement('div');
-  if(k==='k'){const sk=skinOf();d.className='es has r'+sk.r;d.innerHTML=`<div class="sl">キャラ</div><div class="ic"><img src="${src(sk.img)}" class="skimg" style="width:64px"></div><div class="nm">${sk.n}</div>`;d.onclick=()=>{eTab='k';openEquip();};sl.appendChild(d);continue;}
+  if(k==='k'){const sk=skinOf();d.className='es has r'+sk.r;d.innerHTML=`<div class="sl">キャラ</div><div class="ic"><span class="skw" style="font-size:40px"><img src="${src(sk.img)}" class="skimg${sk.ovp==='gold'?' gold':''}" style="width:64px">${sk.ov?`<span class="skov ${sk.ovp}">${sk.ov}</span>`:''}</span></div><div class="nm">${sk.n}</div>`;d.onclick=()=>{eTab='k';openEquip();};sl.appendChild(d);continue;}
   if(ruka){d.className='es has r6';d.innerHTML=`<div class="sl">${SLOTN[k]}</div><div class="ic">${fy?(k==='w'?'✨':k==='b'?'💨':k==='x1'?'🧚':'💩'):(k==='w'?'🥟':k==='b'?'🐾':k==='x1'?'🐈':'💖')}</div><div class="nm">搭載済み</div>`;d.onclick=rukaLock;sl.appendChild(d);continue;}
   const it=ITM[SV.eq[k]];d.className='es'+(it?' has r'+it.r:'');
   d.innerHTML=`<div class="sl">${SLOTN[k]}</div>`+(it?`<div class="ic">${icH(it)}</div><div class="nm">${it.n}${lvOf(it.id)?' +'+lvOf(it.id):''}</div>`:'<div class="ic" style="opacity:.25">＋</div><div class="nm" style="color:#888">なし</div>');
@@ -1172,7 +1173,7 @@ function openEquip(){
   const el=w.firstChild;if(own)el.onclick=()=>ruka?rukaLock():openEDet(it);L.appendChild(el);}
  show('equip');
 }
-function openEDet(it){eSel=it;sfx('ok');$('#edEq').style.display='';if(it.s==='k'){$('#edIcon').innerHTML=it.id==='fairy'?`<img src="${src('c_fairy')}" style="height:240px;display:block;margin:0 auto">`:it.id==='ruka'?`<img src="${src('c_kinniku')}" style="width:300px;display:block;margin:0 auto;filter:drop-shadow(0 0 12px #ff8af0)">`:`<img src="${src(it.img)}" class="skimg" style="width:180px">`;$('#edName').innerHTML=`<span style="color:${RCOL[it.r]}">${RN[it.r]}</span>　${it.n}`;$('#edEff').textContent=it.id==='fairy'?'全ステータス最低／当たり判定+30%／パーツ装備不可／ネタキャラ':it.id==='ruka'?'プロテインビーム＋ダンベル＆プレートが攻撃／攻撃力10倍／ボム：筋トレ器具大突撃／残機+4／ボム+3／バリア2回／当たり判定-30%／パーツ装備不可':effText(it,skLv(it.id)).replace('効果なし','見た目だけ変わる');$('#edName').innerHTML+=skLv(it.id)?' +'+skLv(it.id):'';$('#edDesc').textContent=it.d;const on=(SV.skin||'mei')===it.id;$('#edEq').textContent=on?'使用中':'このキャラにする';$('#edEq').classList.toggle('dim',on);$('#eDet').classList.add('on');return;}
+function openEDet(it){eSel=it;sfx('ok');$('#edEq').style.display='';if(it.s==='k'){$('#edIcon').innerHTML=it.id==='fairy'?`<img src="${src('c_fairy')}" style="height:240px;display:block;margin:0 auto">`:it.id==='ruka'?`<img src="${src('c_kinniku')}" style="width:300px;display:block;margin:0 auto;filter:drop-shadow(0 0 12px #ff8af0)">`:`<span class="skw" style="font-size:110px"><img src="${src(it.img)}" class="skimg${it.ovp==='gold'?' gold':''}" style="width:180px">${it.ov?`<span class="skov ${it.ovp}">${it.ov}</span>`:''}</span>`;$('#edName').innerHTML=`<span style="color:${RCOL[it.r]}">${RN[it.r]}</span>　${it.n}`;$('#edEff').textContent=it.id==='fairy'?'全ステータス最低／当たり判定+30%／パーツ装備不可／ネタキャラ':it.id==='ruka'?'プロテインビーム＋ダンベル＆プレートが攻撃／攻撃力10倍／ボム：筋トレ器具大突撃／残機+4／ボム+3／バリア2回／当たり判定-30%／パーツ装備不可':effText(it,skLv(it.id)).replace('効果なし','見た目だけ変わる');$('#edName').innerHTML+=skLv(it.id)?' +'+skLv(it.id):'';$('#edDesc').textContent=it.d;const on=(SV.skin||'mei')===it.id;$('#edEq').textContent=on?'使用中':'このキャラにする';$('#edEq').classList.toggle('dim',on);$('#eDet').classList.add('on');return;}
  $('#edIcon').innerHTML=icH(it);$('#edName').innerHTML=`<span style="color:${RCOL[it.r]}">${RN[it.r]}</span>　${it.n}`+(lvOf(it.id)?' +'+lvOf(it.id):'');$('#edEff').textContent=effText(it,lvOf(it.id));$('#edDesc').textContent=it.d;
  const acc=isAcc(it);const on=acc?(SV.eq.x1===it.id||SV.eq.x2===it.id):SV.eq[it.s]===it.id;
  $('#edEq').textContent=on?(acc?'はずす':'装備中'):'装備する';$('#edEq').classList.toggle('dim',on&&!acc);$('#eDet').classList.add('on');}
@@ -2422,7 +2423,7 @@ function drawMei(t){
  let g=ctx.createLinearGradient(0,4,0,44);g.addColorStop(0,'#6a3aa8');g.addColorStop(1,'#2a0f50');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(-18,6);ctx.lineTo(18,6);ctx.lineTo(26,42);ctx.lineTo(0,50);ctx.lineTo(-26,42);ctx.closePath();ctx.fill();
  ctx.strokeStyle='#ffd34d';ctx.lineWidth=2.5;ctx.stroke();ctx.fillStyle='#ffd34d';ell(ctx,-20,10,8,7);ell(ctx,20,10,8,7);ctx.fillStyle='#ff6ad5';ell(ctx,0,24,5,6);
  // face
- const fr=27;const FI=IMG[skinImg()]||IMG.mei_main;if(FI)ctx.drawImage(FI,-fr*1.12,-14-fr*1.12,fr*2.24,fr*2.24);
+ const fr=27;const FI=IMG[skinImg()]||IMG.mei_main;const _sk=skinOf();if(_sk.ovp==='gold'){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.6+.3*Math.sin(t*6);ctx.drawImage(SP.glow,-fr*2.2,-14-fr*2.2,fr*4.4,fr*4.4);ctx.restore();}if(FI)ctx.drawImage(FI,-fr*1.12,-14-fr*1.12,fr*2.24,fr*2.24);if(_sk.ovp==='gold'){ctx.save();ctx.globalCompositeOperation='overlay';ctx.fillStyle='rgba(255,200,40,.55)';ctx.beginPath();ctx.arc(0,-14,fr,0,TAU);ctx.fill();ctx.restore();}if(_sk.ov&&_sk.ovp!=='gold'){ctx.save();ctx.font=(_sk.ovp==='eye'?34:38)+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(_sk.ov,0,_sk.ovp==='eye'?-18:-14-fr-6);ctx.restore();}
  ctx.strokeStyle='#ffd34d';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,-14,fr+1,0,TAU);ctx.stroke();
  ctx.fillStyle='#ffd34d';ctx.beginPath();ctx.moveTo(-14,-38);ctx.lineTo(-8,-50);ctx.lineTo(-2,-40);ctx.lineTo(0,-54);ctx.lineTo(2,-40);ctx.lineTo(8,-50);ctx.lineTo(14,-38);ctx.closePath();ctx.fill();ctx.fillStyle='#ff4f8a';ell(ctx,0,-43,3,3);
  ctx.restore();ctx.globalAlpha=1;
@@ -2708,8 +2709,8 @@ const GUIDE={
  home:['このゲーム、\nホーム画面に追加して遊んでる？','iPhoneのSafariだと、しばらく開かないと\nセーブが消えることがある','Safariの「共有ボタン（□に↑）」から\n「ホーム画面に追加」。\nAndroidは右上のメニューから','ただし、ホーム画面のアイコンから開くと\nセーブは別になる','だから先に「設定」→「セーブコードをコピー」。\nアイコンから開いたら「設定」で\n貼り付けて「復元」'],
  title:['どうも。妖精ヒロキです。\nあそびかたを案内します','筋肉魔王ヒロキの軍団が、\n世界じゅうで増えてる','あなたが倒しに行って。\n全8章、最後まで','「出撃」でステージを選ぶ。\n「ガチャ」でアイテムを集める。\n「装備」で強くなる。以上','右下の私をタップすると、\nちょっとした話をします','わからなくなったら、\n左上の「？ あそびかた」'],
  stage:['ここはステージ選択','クリアすると、\n次のステージに進める','操作は画面を指でなぞるだけ。\n弾は自動で出る','ピンチのときは「BOMB」。\nまわりの弾を消してくれる','BOMBボタンは左上。\n右手で動かして、左手でボム。\n両手で持つのがおすすめ','片手で遊ぶなら、設定の「ボムの撃ち方」を\n「ダブルタップ」に。\n画面を2回トントンでボム','パソコンなら、キーボードの「B」でボム','「低速」を押すと、ゆっくり動ける。\n細かくよけたいときに','当たり判定は、自分の真ん中の\n小さな点だけ。見た目より小さい'],
- gacha:['ここはガチャ売り場。\n上と下で2種類ある','上の「ヒロキの落とし物ガチャ」は、\n武器やボムなど、強くなる装備が出る','下の「ヒロキのクローゼット」は、\nヒロキの服や小物の防具が出る。\nたまに、ヒロキ本人にもなれる','同じものがかぶったら+1ずつ、\n少しだけ強くなる（最大+10）','コインはステージで敵を倒すと手に入る'],
- equip:['ここは装備画面','武器で弾の形と攻撃力、\nボムで必殺技の形が変わる','アクセサリーは2つまで。\nクローゼットの服や小物は「防具」に1つ','「キャラ」タブで、\nあなたの顔かヒロキの顔かを選べる'],
+ gacha:['ここはガチャ売り場。\n上と下で2種類ある','上の「ヒロキの落とし物ガチャ」は、\n武器やボムなど、強くなる装備が出る','下の「ヒロキのクローゼット」は、\nヒロキの服や小物の防具が出る。\nたまに、王冠やサングラスの\\n特別な姿にもなれる','同じものがかぶったら+1ずつ、\n少しだけ強くなる（最大+10）','コインはステージで敵を倒すと手に入る'],
+ equip:['ここは装備画面','武器で弾の形と攻撃力、\nボムで必殺技の形が変わる','アクセサリーは2つまで。\nクローゼットの服や小物は「防具」に1つ','「キャラ」タブで、\n帽子や王冠など、見た目を選べる'],
  zukan:['ここはヒロキ図鑑。\n倒したヒロキが登録される','絵をタップすると説明が読める。\nリアルとデフォルメも切り替えられる','全部集められるか、やってみて'],
 
 };
