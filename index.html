@@ -242,7 +242,7 @@ html,body{touch-action:manipulation}
  <div id="lineWarn">LINEのアプリ内ブラウザだとセーブが消えることがあります。SafariかChromeで開いてね</div>
  <div id="tYado"><img src="assets/c_fairy.webp" alt=""></div><div id="tYbub"></div>
 <div id="tUpd">🔄 更新を確認</div>
- <div id="tver">Ver.1.3</div>
+ <div id="tver">Ver.1.4</div>
 </div>
 
 <div id="hud">
@@ -2696,7 +2696,7 @@ const GUIDE={
  daily:['ここは「デイリーミッション」。\n毎日3つ、お題が出る','クリアしたら「受け取る」でコインがもらえる','3つ全部クリアするとボーナスもある。\n毎日見に来て'],
  home:['このゲーム、\nホーム画面に追加して遊んでる？','iPhoneのSafariだと、しばらく開かないと\nセーブが消えることがある','Safariの「共有ボタン（□に↑）」から\n「ホーム画面に追加」。\nAndroidは右上のメニューから','ただし、ホーム画面のアイコンから開くと\nセーブは別になる','だから先に「設定」→「セーブコードをコピー」。\nアイコンから開いたら「設定」で\n貼り付けて「復元」'],
  title:['どうも。妖精ヒロキです。\nあそびかたを案内します','筋肉魔王ヒロキの軍団が、\n世界じゅうで増えてる','あなたが倒しに行って。\n全8章、最後まで','「出撃」でステージを選ぶ。\n「ガチャ」でアイテムを集める。\n「装備」で強くなる。以上','右下の私をタップすると、\nちょっとした話をします','わからなくなったら、\n左上の「？ あそびかた」'],
- stage:['ここはステージ選択','クリアすると、\n次のステージに進める','操作は画面を指でなぞるだけ。\n弾は自動で出る','ピンチのときは「BOMB」。\nまわりの弾を消してくれる','BOMBボタンは左上。\n右手で動かして、左手でボム。\n両手で持つのがおすすめ','片手で遊ぶなら、設定の「ボムの撃ち方」を\n「ダブルタップ」に。\n画面を2回トントンでボム','「低速」を押すと、ゆっくり動ける。\n細かくよけたいときに','当たり判定は、自分の真ん中の\n小さな点だけ。見た目より小さい'],
+ stage:['ここはステージ選択','クリアすると、\n次のステージに進める','操作は画面を指でなぞるだけ。\n弾は自動で出る','ピンチのときは「BOMB」。\nまわりの弾を消してくれる','BOMBボタンは左上。\n右手で動かして、左手でボム。\n両手で持つのがおすすめ','片手で遊ぶなら、設定の「ボムの撃ち方」を\n「ダブルタップ」に。\n画面を2回トントンでボム','パソコンなら、キーボードの「B」でボム','「低速」を押すと、ゆっくり動ける。\n細かくよけたいときに','当たり判定は、自分の真ん中の\n小さな点だけ。見た目より小さい'],
  gacha:['ここはガチャ売り場。\n上と下で2種類ある','上の「ヒロキの落とし物ガチャ」は、\n武器やボムなど、強くなる装備が出る','下の「ヒロキのクローゼット」は、\nヒロキの服や小物の防具が出る。\nたまに、ヒロキ本人にもなれる','同じものがかぶったら+1ずつ、\n少しだけ強くなる（最大+10）','コインはステージで敵を倒すと手に入る'],
  equip:['ここは装備画面','武器で弾の形と攻撃力、\nボムで必殺技の形が変わる','アクセサリーは2つまで。\nクローゼットの服や小物は「防具」に1つ','「キャラ」タブで、\nあなたの顔かヒロキの顔かを選べる'],
  zukan:['ここはヒロキ図鑑。\n倒したヒロキが登録される','絵をタップすると説明が読める。\nリアルとデフォルメも切り替えられる','全部集められるか、やってみて'],
@@ -2887,7 +2887,7 @@ app.addEventListener('pointerdown',e=>{auInit();if(mode!=='game'||paused||D.acti
 addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id||mode!=='game'||paused||D.active)return;const dx=(e.clientX-drag.x)/SCALE,dy=(e.clientY-drag.y)/SCALE;drag.x=e.clientX;drag.y=e.clientY;const k=P.slow?.75:1.3;P.x+=dx*k;P.y+=dy*k;clampP();});
 addEventListener('pointerup',e=>{if(drag&&e.pointerId===drag.id)drag=null;});
 addEventListener('pointercancel',()=>{drag=null;});
-addEventListener('keydown',e=>{keys[e.key.length===1?e.key.toLowerCase():e.key]=true;if(mode!=='game')return;if(e.key==='x'||e.key==='X')doBomb();if(e.key==='Escape'||e.key==='p')pauseGame(!paused);if(D.active&&(e.key==='z'||e.key===' '||e.key==='Enter'))advDialog();});
+addEventListener('keydown',e=>{keys[e.key.length===1?e.key.toLowerCase():e.key]=true;if(mode!=='game')return;if((e.key==='x'||e.key==='X'||e.key==='b'||e.key==='B')&&!e.repeat)doBomb();if(e.key==='Escape'||e.key==='p')pauseGame(!paused);if(D.active&&(e.key==='z'||e.key===' '||e.key==='Enter'))advDialog();});
 addEventListener('keyup',e=>{keys[e.key.length===1?e.key.toLowerCase():e.key]=false;});
 if(/Line\//i.test(navigator.userAgent))$('#lineWarn').style.display='block';
 
