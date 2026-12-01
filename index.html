@@ -242,7 +242,7 @@ html,body{touch-action:manipulation}
  <div id="lineWarn">LINEのアプリ内ブラウザだとセーブが消えることがあります。SafariかChromeで開いてね</div>
  <div id="tYado"><img src="assets/c_fairy.webp" alt=""></div><div id="tYbub"></div>
 <div id="tUpd">🔄 更新を確認</div>
- <div id="tver">Ver.1.5</div>
+ <div id="tver">Ver.1.6</div>
 </div>
 
 <div id="hud">
@@ -2646,7 +2646,7 @@ function fbPush(){if(!SV.pname)return;if(fbBusy){fbAgain=true;return;}fbBusy=(as
 async function fbGet(uid){const r=await fetch(FS+'players/'+uid);if(!r.ok)throw new Error('get '+r.status);const d=await r.json();return Object.assign({uid},fsDe({mapValue:{fields:d.fields}}));}
 function nmKey(n){return String(n||'').replace(/\s+/g,'').toLowerCase();}
 async function findSame(name){const me=SV.fb&&SV.fb.uid;const L=await fbList();return L.filter(x=>sameEd(x)&&x.uid!==me&&nmKey(x.name)===nmKey(name)).sort((a,b)=>(b.sts||b.t||0)-(a.sts||a.t||0));}
-async function pullSave(x,msg){const d=await fbGet(x.uid);if(!d||!d.sv)throw new Error('nosv');const o=JSON.parse(d.sv);const fb=SV.fb;const face=o.__face;delete o.__face;const ots=o.ts||0;SV=o;SV.fb=fb;SV.pname=d.name;fixSV();save();SV.ts=ots;try{localStorage.setItem(SKEY,JSON.stringify(SV));}catch(e){}try{if(face)localStorage.setItem(FACEK,face);}catch(e){}try{sessionStorage.setItem('dhPulled',msg||'1');}catch(e){}setTimeout(()=>location.reload(),300);}
+async function pullSave(x,msg){const d=await fbGet(x.uid);if(!d||!d.sv)throw new Error('nosv');const o=JSON.parse(d.sv);const fb=SV.fb;const _kp={};for(const k of['bombPos','sound'])if(SV[k]!==undefined)_kp[k]=SV[k];const face=o.__face;delete o.__face;const ots=o.ts||0;SV=o;SV.fb=fb;Object.assign(SV,_kp);SV.pname=d.name;fixSV();save();SV.ts=ots;try{localStorage.setItem(SKEY,JSON.stringify(SV));}catch(e){}try{if(face)localStorage.setItem(FACEK,face);}catch(e){}try{sessionStorage.setItem('dhPulled',msg||'1');}catch(e){}setTimeout(()=>location.reload(),300);}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&SV.pname&&!DEMO)fbPush();});
 async function cloudSync(){if(!SV.pname||DEMO||cloudSync.done)return;cloudSync.done=1;try{{const R=(await fbListRaw()).filter(x=>sameEd(x)&&nmKey(x.name)===nmKey(SV.pname)).sort((a,b)=>(b.t||0)-(a.t||0));const z=R[0];if(z&&z.del&&(z.t||0)>(SV.ts||0)){wipeLocal();codePop('🗑 アカウントが削除されました',['「'+String(SV.pname).replace(/</g,'&lt;')+'」は、別の端末で削除されました','この端末のデータも消して、最初からになります'],1,()=>location.reload(),'OK');return;}}const L=await findSame(SV.pname);const x=L[0];if(x&&(x.sts||0)>(SV.ts||0)+5000){await pullSave(x,'別の端末の新しいデータを読み込みました');}}catch(e){console.warn('sync',e);}}
 async function fbList(){const L=await fbListRaw();const nk={};for(const x of L){const k=(x.ed||'')+'|'+nmKey(x.name);if(!nk[k]||(x.t||0)>(nk[k].t||0))nk[k]=x;}return L.filter(x=>!x.del&&(x.t||0)>=RKRESET&&!nk[(x.ed||'')+'|'+nmKey(x.name)].del);}
