@@ -243,7 +243,7 @@ html,body{touch-action:manipulation}
  <div id="lineWarn">LINEのアプリ内ブラウザだとセーブが消えることがあります。SafariかChromeで開いてね</div>
  <div id="tYado"><img src="assets/c_fairy.webp" alt=""></div><div id="tYbub"></div>
 <div id="tUpd">🔄 更新を確認</div>
- <div id="tver">Ver.1.9</div>
+ <div id="tver">Ver.2.0</div>
 </div>
 
 <div id="hud">
@@ -1191,7 +1191,7 @@ let score,combo,comboT,maxCombo,comboPop,runCoins,kills,totalDmg,recent,newReg;
 let FAIRY=null,LP=null,BM=null,ST=null,useMsg='',CUT=null,BN=null,WN=null,WARN=null,flash=0,shakeT=0,shakeM=0,bombT=0,bombTick=0,autoCollect=false;
 let slowToggle=false;const keys={};
 const CHF={1:.62,2:.84,3:.92,4:1.01,5:1.1,6:1.17,7:1.24,8:1.3,9:1.15};let RCH=0;
-let SBST={'7-1':1.4,'7-2':1.22};const USBST={'裏8-4':.9};const UCHF={1:1.25,2:1.27,3:1.29,4:1.31,5:1.34,6:1.4,7:1.45,8:1.5};
+let SBST={'7-1':1.25,'7-2':1.1,'5-2':.85,'2-3':1.15,'3-3':1.2,'4-2':1.2,'4-1':.9,'6-2':1.1,'5-3':1.1,'7-3':1.08,'8-1':1.1};const USBST={'裏8-4':.9,'裏3-1':.8,'裏3-2':.8,'裏7-2':.9,'裏8-1':.9,'裏5-2':1.1,'裏7-3':1.08};const UCHF={1:1.25,2:1.27,3:1.29,4:1.31,5:1.34,6:1.4,7:1.45,8:1.5};
 function chF(){return chF0()*(typeof boss!=='undefined'&&boss&&boss.weak?.85:1);}
 function chF0(){const st=typeof STAGES!=='undefined'&&STAGES[curSt];if(st&&st.urush)return 1.6;if(st&&st.rush&&RCH)return CHF[RCH]||1;const sb=st&&SBST[(st.id||'').replace('裏','')]||1;if(st&&st.um)return (UCHF[st.ch]||1.3)*sb*(USBST[st.id]||1);return (st&&CHF[st.ch]||1)*sb;}
 const EZ=()=>{const f=chF(),b=SV.easy?{n:.6,spd:.85,iv:1.4}:{n:1,spd:1,iv:1};return{n:b.n*f,spd:b.spd*(.9+.1*f),iv:b.iv/f};};
@@ -1306,11 +1306,11 @@ function spawn(kind,o){
  const T=ET[kind];const MUST=!!(o.hpm&&/-1$/.test((STAGES[curSt]||{}).id||''));const ZH={6:.75,7:.65,8:.6},ZE={1:.8,2:.85,3:.9,4:.75,5:.75},zs=STAGES[curSt]||{};const e={kind,x:o.x,y:o.y??-50,hp:T.hp*(o.hpm||1)*(ZH[zs.ch]||1)*((!zs.um&&ZE[zs.ch])||1),r:T.r,size:T.h*.5,h:T.h,img:IMG['c_'+kind],sil:SIL[kind],t:0,seed:rand(0,10),lx:o.x,tilt:0,mode:o.mode||'down',vx:o.vx||0,vy:o.vy??150,fire:o.fire,fireT:o.fireDelay??rand(.6,1.4),flash:0,acc:0,accT:0,x0:o.x,amp:o.amp||0,w:o.w||2,ph:o.ph||0,ty:o.ty||220,stay:o.stay||3,st:0};
  if(MUST){e.stay=1e9;e.must=1;e.mb=1;e.hp*=1.25*({1:1,2:.9,3:.75,4:1.25,5:1.3,6:1.05,7:2.1,8:2.2}[zs.ch]||1)*(zs.um?1.4:1);e.mhp=e.hp;e.fire=mbFire(o.fire,zs.ch||1);if(!E.some(q=>q.must)){BN={t1:'強敵出現！',t2:'倒さないと先に進めないよ',life:2.4};sfx('warn');}}E.push(e);if(!o.quiet&&Math.random()<(kind==='orc'||kind==='troll'||ET[kind].big?.6:.12))say(e,pick(kind==='orc'?L_ORC:(ET[kind].lines||L_ESTJ)),2.2);if(kind==='gym')say(e,pick(ET.gym.lines),3);return e;
 }
-const MBS={1:'oRed',2:'bubble',3:'rock',4:'featherY',5:'wave',6:'oVoid',7:'oFire',8:'oFireBig'},MBI={1:1.35,2:1.2,3:1.1};
+const MBS={1:'oRed',2:'bubble',3:'rock',4:'featherY',5:'wave',6:'oVoid',7:'oFire',8:'oFireBig'},MBI={1:1.35,2:1.25,3:1.2,4:1.2,5:1.25,6:1.25,7:1.3,8:1.3};
 function mbFire(f0,ch){return e=>{e.mbk=(e.mbk||0)+1;const low=e.hp<e.mhp*.5,k=e.mbk%3,spr=SP[MBS[ch]]||SP.oRed;let r;
  if(k===1)r=f0?f0(e):1.5;
- else if(k===2){const n=nn(10+ch*2),o=rand(0,TAU);ring(e.x,e.y,n,135+ch*4,spr,o);if(low)ring(e.x,e.y,n,100+ch*4,spr,o+Math.PI/n);sfx('eshot');r=1.6;}
- else{fan(e.x,e.y,aim(e.x,e.y),nn(4+Math.ceil(ch/2)),.8,200,spr);sfx('eshot');r=1.3;}
+ else if(k===2){const n=nn(9+ch),o=rand(0,TAU);ring(e.x,e.y,n,135+ch*4,spr,o);if(low)ring(e.x,e.y,n,100+ch*4,spr,o+Math.PI/n);sfx('eshot');r=1.6;}
+ else{fan(e.x,e.y,aim(e.x,e.y),nn(3+Math.ceil(ch/3)),.8,190,spr);sfx('eshot');r=1.3;}
  if(low&&!e.mbl){e.mbl=1;say(e,'……このあとジムだから。巻くよ',1.8);}
  return r*EZ().iv*(low?.8:1)*(MBI[ch]||1);};}
 const F={
@@ -1795,7 +1795,7 @@ function updBoss(b,dt){
  b.x=360+Math.sin(b.t*(b.sf||.6))*b.sway;b.y=b.ty+Math.sin(b.t*1.3)*10;
  b.disp+=(b.hp-b.disp)*Math.min(1,dt*2.5);
  b.ai.next(HZ.length?dt*(.3+.3*hzS()):dt);
- HZB-=dt;if(HZDEF[b.key]&&!b.leaving&&!WARN&&!b.charge&&!b.lz){b.hzT=(b.hzT??(4.5+(1-hzF())*8))-dt;if(b.hzT<=0&&!HZ.length&&EB.length<260&&HZB<=0){if(HZDROP[b.key]&&Math.random()<.45){hzDrops(HZDROP[b.key],Math.round(2+hzS()*4));say(b,pick(['上、見て','落とすから','そこ、危ないよ','動かないと当たるよ']),1.4);}else HZDEF[b.key](b);b.hzT=((b.rage?6:8)+rand(0,1.5))*(2-hzF());}}
+ HZB-=dt;if(HZDEF[b.key]&&!b.leaving&&!WARN&&!b.charge&&!b.lz){b.hzT=(b.hzT??(4.5+(1-hzF())*8))-dt;if(b.hzT<=0&&!HZ.length&&EB.length<180&&HZB<=0){if(HZDROP[b.key]&&Math.random()<.45){hzDrops(HZDROP[b.key],Math.round(2+hzS()*4));say(b,pick(['上、見て','落とすから','そこ、危ないよ','動かないと当たるよ']),1.4);}else HZDEF[b.key](b);b.hzT=((b.rage?6:8)+rand(0,1.5))*(2-hzF());}}
  if(URA_ON&&!b.rage&&!b.th.length&&b.hp<b.maxhp*.7){b.rage=true;say(b,'……時間押してる。巻くから',2.2);shake(.4,10);flash=.3;sfx('phase');}
  if(b.th.length>b.phase&&b.hp<b.maxhp*b.th[b.phase]){b.phase++;WARN=null;b.charge=false;cancelBullets();b.ai=b.ais[b.phase](b);b.ai.next();say(b,b.phaseLines[b.phase-1],2.4);shake(.5,12);flash=.35;sfx('phase');}
  if(b.timeout){b.timeout-=dt;if(b.timeout<=0){b.timeout=0;b.leaving=true;cancelBullets();say(b,'もう眠いから帰る',2.4);}}
